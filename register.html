@@ -1,0 +1,52 @@
+<header class="auth-header">
+  <a href="login.html" class="btn-back">
+    <i class="fa-solid fa-arrow-left"></i> Back
+  </a>
+  <link rel="stylesheet" href="css/style.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+</header>
+
+<main class="auth-container">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon">
+        <img src="assets/icon.png" alt="Taskaya Logo" />
+      </div>
+    </div>
+
+    <div class="auth-content">
+      <h1 class="auth-title">Create your account</h1>
+      <p class="auth-subtitle">Start collaborating with your team today.</p>
+    </div>
+
+    <form class="auth-form" action="onboard.html">
+      <div class="form-group">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" placeholder="Jane Doe" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@company.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Create a strong password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn-primary-auth">Continue</button>
+    </form>
+    <footer class="auth-footer">
+      <p>Already have an account? <a href="login.html">Log in</a></p>
+    </footer>
+  </div>
+</main>

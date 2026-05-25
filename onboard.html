@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding - Taskaya</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="onboard-body">
+
+    <main class="onboard-wrapper">
+        <div class="pixel-perfect-card">
+            
+            <div class="card-header-progress">
+                <div class="progress-bar-segment active" id="p-step-1"></div>
+                <div class="progress-bar-segment" id="p-step-2"></div>
+                <div class="progress-bar-segment" id="p-step-3"></div>
+            </div>
+
+            <div class="onboard-step-content active-step" id="step-1">
+                <div class="card-main-content">
+                    <h1 class="main-heading">Welcome to Taskaya! 👋</h1>
+                    <p class="sub-heading">Let's set up your workspace so you can hit the ground running.</p>
+
+                    <div class="input-container">
+                        <label class="field-label">Workspace Name</label>
+                        <input type="text" id="workspace-name" class="custom-input" placeholder="e.g. Acme Corp Design Team" required>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <hr class="separator-line">
+                    <div class="button-wrapper">
+                        <button class="btn-continue" onclick="goToStep(2)">
+                            Continue <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="onboard-step-content" id="step-2">
+                <div class="card-main-content">
+                    <h1 class="main-heading">Invite your team 👥</h1>
+                    <p class="sub-heading">Collaborating is better. Add your teammates to start working together.</p>
+
+                    <div class="input-container">
+                        <label class="field-label">Teammates Emails (Optional)</label>
+                        <input type="text" class="custom-input" placeholder="e.g. alex@company.com, jess@company.com">
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <hr class="separator-line">
+                    <div class="button-wrapper">
+                        <button class="btn-continue" onclick="goToStep(3)">
+                            Continue <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="onboard-step-content" id="step-3">
+                <div class="card-main-content">
+                    <h1 class="main-heading">You're all set! 🚀</h1>
+                    <p class="sub-heading">Your workspace has been created successfully. Let's head over to your dashboard.</p>
+                </div>
+
+                <div class="card-footer">
+                    <hr class="separator-line">
+                    <div class="button-wrapper" style="justify-content: center;">
+                        <button class="btn-continue" style="width: 100%; justify-content: center; border-radius: 16px;" onclick="finishOnboarding()">
+                            Go to Dashboard <i class="fa-solid fa-rocket"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function goToStep(stepNumber) {
+  
+            if (stepNumber === 2) {
+                const workspaceName = document.getElementById('workspace-name').value.trim();
+                if (!workspaceName) {
+                    alert('Please enter a workspace name.');
+                    return;
+                }
+            }
+
+    
+            document.querySelectorAll('.onboard-step-content').forEach(step => {
+                step.classList.remove('active-step');
+            });
+
+   
+            document.getElementById(`step-${stepNumber}`).classList.add('active-step');
+
+     
+            for (let i = 1; i <= 3; i++) {
+                const segment = document.getElementById(`p-step-${i}`);
+                if (i <= stepNumber) {
+                    segment.classList.add('active');
+                } else {
+                    segment.classList.remove('active');
+                }
+            }
+        }
+
+        function finishOnboarding() {
+    
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>
